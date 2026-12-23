@@ -1,8 +1,13 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
 
 // CONFIGURATION
 const LOCAL_URI = 'mongodb://localhost:27017/hls-monitor';
-const REMOTE_URI = 'mongodb+srv://surajbcd23_db_user:BNM1234@hlsmonitor.rs0iizl.mongodb.net/hls-monitor?appName=HLSmonitor';
+const REMOTE_URI = process.env.ATLAS_URI;
+if (!REMOTE_URI) {
+    console.error('Set ATLAS_URI in backend/.env first (see .env.example)');
+    process.exit(1);
+}
 
 // Models
 const Stream = require('./models/Stream');
