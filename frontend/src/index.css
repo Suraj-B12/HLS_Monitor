@@ -1,52 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-background text-white font-sans antialiased overflow-x-hidden;
-  background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #030712 100%);
-  min-height: 100vh;
-}
-
-@layer utilities {
-  .glass-panel {
-    @apply bg-surface/40 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-300;
-    box-shadow: 0 0 40px -10px rgba(0, 0, 0, 0.5);
+@layer base {
+  body {
+    @apply bg-page text-ink font-sans text-sm antialiased min-h-screen;
   }
 
-  .glass-panel:hover {
-    @apply border-white/20 bg-surface/60;
-    box-shadow: 0 0 60px -15px rgba(99, 102, 241, 0.1);
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
 
-  .text-glow {
-    text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(237 237 237 / 0.18) transparent;
   }
 }
 
-/* Custom Scrollbar - Dark Theme */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+@layer components {
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-deep enabled:hover:bg-white;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-raised text-ink hover:bg-[#2c2c2f];
+  }
+
+  .btn-danger {
+    @apply bg-fault text-deep enabled:hover:bg-[#f57478];
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-soft transition-colors duration-150 hover:bg-raised hover:text-ink;
+  }
+
+  .field {
+    @apply h-10 w-full rounded-lg border border-line bg-deep px-3 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-card;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-/* Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
